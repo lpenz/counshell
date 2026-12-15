@@ -3,10 +3,7 @@ name: CI
 on: [workflow_dispatch, push, pull_request]  # yamllint disable-line rule:truthy
 jobs:
   omnilint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: docker://lpenz/omnilint:0.6.0
+    uses: lpenz/omnilint/.github/workflows/omnilint.yml@v0.10.2
   lint:
     strategy:
       matrix:
