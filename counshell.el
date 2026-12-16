@@ -29,6 +29,7 @@
 (require 'ivy)
 (require 'counsel)
 (require 'projectile)
+(require 'seq)
 
 (provide 'counshell)
 
@@ -71,13 +72,13 @@ If the regex has 2 elements, return a list with file name and line number;
 if the regex has 1 element, return a list with the file name only;
 if there is no match, return nil."
   (let* ((res (or regexes counshell--default-regexes))
-         (re-num (cl-member-if (lambda (regex-num)
-                                 (and (string-match (car regex-num) str)
-                                      (counshell--filepath (match-string 1 str))))
-                               res))
-         (num (cdr (car re-num))))
+         (re-num (seq-find (lambda (regex-num)
+                             (and (string-match (car regex-num) str)
+                                  (counshell--filepath (match-string 1 str))))
+                           res))
+         (num (cdr re-num)))
     (when num
-      (string-match (car (car re-num)) str) ;; match again because of projectile
+      (string-match (car re-num) str) ;; match again because of projectile
       (cond
        ((= num 2) (list
                    (match-string 1 str)
